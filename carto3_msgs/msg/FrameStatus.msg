@@ -6,7 +6,8 @@ uint8 LOCALIZER_WARNING_INSUFFICIENT_WHEEL_ODOMETRY_FRAMES    = 8
 uint8 LOCALIZER_WARNING_SMOOTHER_FALLBACK                     = 16
 uint8 LOCALIZER_WARNING_CLOCK_REWIND                          = 32
 uint8 LOCALIZER_WARNING_CLOCK_SKEW                            = 64
-uint8 LOCALIZER_WARNING_EMPTY_POINT_CLOUD                     = 128
+# This LiDAR frame lacks reliable scene geometry for scan matching.
+uint8 LOCALIZER_WARNING_LIDAR_FRAME_SEVERELY_DEGRADED         = 128
 
 uint16 FACTOR_TYPE_SCAN_TO_SCAN           = 1
 uint16 FACTOR_TYPE_SCAN_TO_MAP            = 2
@@ -33,7 +34,7 @@ int64 timestamp
 # Monotonic timestamp of the diagnostic event
 int64 timestamp_monotonic
 
-# ID of current localization frame
+# ID of the current localization frame, starting at 0 with the first estimated pose.
 int64 frame_id
 
 # Time consumed by current localization frame
