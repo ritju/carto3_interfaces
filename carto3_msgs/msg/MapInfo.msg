@@ -25,3 +25,14 @@ string[] config_keys
 
 # Values of localization configurations
 string[] config_values
+
+# Version 1 adds the elevation file names below.
+uint32 version 1
+
+# Since version 1: original DEM GeoTIFF in local map coordinates and meters.
+# Empty means unavailable. Paths are resolved the same way as file_name.
+string raw_elevation_file_name
+
+# Since version 1: fitted elevation grid for locations without a valid original DEM value.
+# Empty means unavailable. Uses the same local map coordinates and meters as the DEM.
+string fitted_elevation_file_name
